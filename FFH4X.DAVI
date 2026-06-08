@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FFH4X</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ffh4x: {
+                            red: '#D32F2F',
+                            dark: '#121212',
+                            gray: '#252525',
+                            light: '#E0E0E0',
+                            green: '#2E7D32',
+                            yellow: '#F57F17'
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .btn-active {
+                @apply bg-ffh4x-red text-white shadow-lg scale-[0.97] border border-red-400;
+            }
+            .painel-fixo {
+                @apply fixed top-5 right-5 w-[320px] h-[90vh] max-h-[700px];
+            }
+            .sombra-personalizada {
+                box-shadow: 0 0 20px rgba(211, 47, 47, 0.3);
+            }
+        }
+    </style>
+</head>
+<body class="bg-transparent font-sans text-white overflow-hidden m-0 p-0">
+
+    <!-- AVISO: Este painel abre e permanece visível, funcionando em segundo plano -->
+    <div id="mainPanel" class="painel-fixo bg-ffh4x-dark/95 border-2 border-ffh4x-red rounded-lg sombra-personalizada transition-all duration-200 ease-in-out backdrop-blur-md z-[9999]">
+        
+        <!-- Cabeçalho -->
+        <div class="bg-ffh4x-red py-3 px-4 flex items-center justify-between rounded-t-md shadow-md cursor-move">
+            <h1 class="text-xl font-bold tracking-wider flex items-center gap-2">
+                <i class="fa fa-fire"></i> FFH4X
+            </h1>
+            <span class="text-xs bg-black/30 px-2 py-0.5 rounded">ATIVO</span>
+        </div>
+
+        <!-- Barra de Status do Injetor -->
+        <div id="injectStatus" class="bg-black/50 py-2 px-4 text-center text-sm font-medium hidden">
+            <span id="statusText">Injetando códigos...</span>
+        </div>
+
+        <!-- Conteúdo com Abas -->
+        <div class="h-[calc(100%-140px)] overflow-y-auto scrollbar-hide p-3">
+            
+            <!-- Navegação das Abas -->
+            <div class="flex flex-wrap gap-1 mb-4 bg-ffh4x-gray/40 p-1 rounded-md">
+                <button class="tab-btn active flex-1 py-2 rounded-sm text-sm font-medium bg-ffh4x-red" data-tab="aimbot">Aimbot</button>
+                <button class="tab-btn flex-1 py-2 rounded-sm text-sm font-medium hover:bg-ffh4x-gray/80" data-tab="weapon">Armas</button>
+                <button class="tab-btn flex-1 py-2 rounded-sm text-sm font-medium hover:bg-ffh4x-gray/80" data-tab="visual">Visual</button>
+                <button class="tab-btn flex-1 py-2 rounded-sm text-sm font-medium hover:bg-ffh4x-gray/80" data-tab="misc">Outros</button>
+            </div>
+
+            <!-- Aba: Aimbot -->
+            <div class="tab-content" id="aimbot">
+                <div class="bg-ffh4x-gray/30 rounded-md p-3 mb-3 shadow-sm border border-gray-700/50">
+                    <h3 class="text-md font-semibold mb-3 text-ffh4x-yellow flex items-center gap-1">
+                        <i class="fa fa-crosshairs"></i> Alvo Principal
+                    </h3>
+                    
+                    <!-- Botões Cabeça, Pescoço e Peito -->
+                    <div class="grid grid-cols-3 gap-2 mb-4">
+                        <button class="func-btn py-3 bg-black/40 rounded-md hover:bg-black/60 transition-all text-center flex flex-col items-center justify-center gap-1" data-reset-inject>
+                            <i class="fa fa-user-circle text-lg"></i>
+                            <span class="text-xs font-medium">Cabeça</span>
+                        </button>
+                        <button class="func-btn py-3 bg-black/40 rounded-md hover:bg-black/60 transition-all text-center flex flex-col items-center justify-center gap-1" data-reset-inject>
+                            <i class="fa fa-user text-lg"></i>
+                            <span class="text-xs font-medium">Pescoço</span>
+                        </button>
+                        <button class="func-btn py-3 bg-black/40 rounded-md hover:bg-black/60 transition-all text-center flex flex-col items-center justify-center gap-1" data-reset-inject>
+                            <i class="fa fa-shield text-lg"></i>
+                            <span class="text-xs font-medium">Peito</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-2.5 mb-3">
+                        <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                            <span class="text-sm">Aimbot Automático</span>
+                            <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                        </label>
+                        <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                            <span class="text-sm">Mira Suave</span>
+                            <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                        </label>
+                        <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                            <span class="text-sm">Travar no Alvo</span>
+                            <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                        </label>
+                        <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                            <span class="text-sm">Ignorar Aliados</span>
+                            <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                        </label>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="text-xs mb-1.5 block text-gray-300">Sensibilidade da Mira</label>
+                        <input type="range" min="1" max="100" value="55" class="w-full accent-ffh4x-red h-2 rounded-lg bg-gray-700" data-reset-inject>
+                        <div class="flex justify-between text-[10px] text-gray-400 mt-1">
+                            <span>Baixa</span>
+                            <span>Alta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba: Armas -->
+            <div class="tab-content hidden" id="weapon">
+                <div class="bg-ffh4x-gray/30 rounded-md p-3 mb-3 shadow-sm border border-gray-700/50 space-y-2.5">
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Sem Recuo</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Sem Espalhamento</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Munição Infinita</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Tiro Rápido</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Dano Máximo</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Tiro Atravessa Parede</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Aba: Visual -->
+            <div class="tab-content hidden" id="visual">
+                <div class="bg-ffh4x-gray/30 rounded-md p-3 mb-3 shadow-sm border border-gray-700/50 space-y-2.5">
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">ESP Inimigo</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Caixa 3D</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Linha de Mira</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Nome + Distância</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Ver Vida do Inimigo</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Cor Invertida</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Aba: Outros -->
+            <div class="tab-content hidden" id="misc">
+                <div class="bg-ffh4x-gray/30 rounded-md p-3 mb-3 shadow-sm border border-gray-700/50 space-y-2.5">
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Velocidade Rápida</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Pulo Alto</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Sem Gravidade</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Anti-Detecção</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Modo Fantasma</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                    <label class="flex items-center justify-between bg-black/30 p-2.5 rounded hover:bg-black/40 transition-colors">
+                        <span class="text-sm">Desbloquear Tudo</span>
+                        <input type="checkbox" class="w-4.5 h-4.5 accent-ffh4x-red func-toggle" data-reset-inject>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botão Injetar -->
+        <div class="absolute bottom-0 left-0 right-0 p-3 bg-ffh4x-dark/80 border-t border-ffh4x-red/20 rounded-b-md">
+            <button id="injectBtn" class="w-full bg-ffh4x-green hover:bg-green-600 py-3 rounded-md font-bold text-base transition-all shadow-lg active:scale-[0.98] uppercase tracking-wide">
+                Injetar Códigos
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Painel SEMPRE visível e em primeiro plano visual, funcionando em segundo plano de execução
+        const mainPanel = document.getElementById('mainPanel');
+        const injectBtn = document.getElementById('injectBtn');
+        const injectStatus = document.getElementById('injectStatus');
+        const statusText = document.getElementById('statusText');
+
+        // Sistema de Abas
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('bg-ffh4x-red', 'text-white');
+                    b.classList.add('hover:bg-ffh4x-gray/80');
+                });
+                btn.classList.add('bg-ffh4x-red', 'text-white');
+                btn.classList.remove('hover:bg-ffh4x-gray/80');
+
+                const targetTab = btn.getAttribute('data-tab');
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+                document.getElementById(targetTab).classList.remove('hidden');
+            });
+        });
+
+        // Função do Botão Injetar
+        injectBtn.addEventListener('click', () => {
+            // Estado: Injetando
+            injectBtn.disabled = true;
+            injectBtn.classList.remove('bg-ffh4x-green', 'hover:bg-green-600');
+            injectBtn.classList.add('bg-yellow-600', 'animate-pulse');
+            injectBtn.innerText = 'Aguarde...';
+            
+            injectStatus.classList.remove('hidden');
+            statusText.innerText = 'Injetando códigos...';
+            statusText.className = 'text-yellow-400 font-medium';
+
+            // Após 5 segundos
+            setTimeout(() => {
+                statusText.innerText = '✅ Códigos injetados com sucesso!';
+                statusText.className = 'text-green-400 font-medium';
+                injectBtn.classList.remove('bg-yellow-600', 'animate-pulse');
+                injectBtn.classList.add('bg-ffh4x-green');
+                injectBtn.innerText = 'Injetado';
+
+                setTimeout(() => injectStatus.classList.add('hidden'), 2500);
+
+                setTimeout(() => {
+                    injectBtn.disabled = false;
+                    injectBtn.innerText = 'Injetar Códigos';
+                }, 4500);
+
+            }, 5000);
+        });
+
+        // VOLTAR ao estado original ao MEXER EM QUALQUER BOTÃO/SLIDER
+        document.querySelectorAll('[data-reset-inject]').forEach(element => {
+            // Para cliques
+            element.addEventListener('click', resetBotaoInjetar);
+            // Para movimento do slider
+            if(element.type === 'range') element.addEventListener('input', resetBotaoInjetar);
+        });
+
+        function resetBotaoInjetar() {
+            if(injectBtn.innerText !== 'Injetar Códigos') {
+                injectBtn.disabled = false;
+                injectBtn.classList.remove('bg-yellow-600', 'animate-pulse');
+                injectBtn.classList.add('bg-ffh4x-green');
+                injectBtn.innerText = 'Injetar Códigos';
+                injectStatus.classList.add('hidden');
+            }
+        }
+
+        // Efeito visual nos botões de alvo
+        document.querySelectorAll('.func-btn').forEach(btn => {
+            btn.addEventListener('click', () => btn.classList.toggle('btn-active'));
+        });
+
+        // Garante que o painel permaneça aberto e acima de tudo
+        window.onload = () => {
+            mainPanel.style.display = 'block';
+            mainPanel.style.visibility = 'visible';
+            // Permite arrastar o painel (funcionalidade extra)
+            tornarrArrastavel(mainPanel);
+        };
+
+        // Função para arrastar o painel pela barra superior
+        function tornarrArrastavel(elemento) {
+            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            const cabecalho = elemento.querySelector('div:first-child');
+            cabecalho.onmousedown = arrastarInicio;
+            
+            function arrastarInicio(e) {
+                e = e || window.event;
+                e.preventDefault();
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                document.onmouseup = arrastarFim;
+                document.onmousemove = arrastarMovimento;
+            }
+
+            function arrastarMovimento(e) {
+                e = e || window.event;
+                e.preventDefault();
+                pos1 = pos3 - e.clientX;
+                pos2 = pos4 - e.clientY;
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                elemento.style.top = (elemento.offsetTop - pos2) + "px";
+                elemento.style.right = 'auto';
+                elemento.style.left = (elemento.offsetLeft - pos1) + "px";
+            }
+
+            function arrastarFim() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            }
+        }
+    </script>
+</body>
+</html>
